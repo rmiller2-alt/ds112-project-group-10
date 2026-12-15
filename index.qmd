@@ -51,6 +51,12 @@ chrd_dataset |>
    theme_bw(base_family = "times")
 
 chrd_dataset |>
+  filter(!is.na(County), County != "") |>
+ggplot(aes(x = Life.Expectancy)) +
+  geom_density(binwidth = 1, color = "white",fill = "light blue", na.rm = TRUE) +
+  labs(x = "Life expectancy (years)", y = "Number of counties", title = "Distribution of Life Expectancy across Different Counties")
+
+chrd_dataset |>
    filter(!is.na(County), County != "") |>
   summarize(
     min_excercise_access  = min(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),
